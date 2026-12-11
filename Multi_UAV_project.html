@@ -4,182 +4,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Multimodal UAV Control | Who Kang</title>
+    <meta name="description" content="Custom UAV testbed for hands-free drone control using voice recognition and SSVEP command verification, with 98.8% command accuracy and 2.08 s mean latency.">
+    <link rel="canonical" href="https://khoy2k.github.io/Multi_UAV_project.html">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#070709">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Who Kang">
+    <meta property="og:title" content="Multimodal UAV Control | Who Kang">
+    <meta property="og:description" content="Custom UAV testbed for hands-free drone control using voice recognition and SSVEP command verification, with 98.8% command accuracy and 2.08 s mean latency.">
+    <meta property="og:url" content="https://khoy2k.github.io/Multi_UAV_project.html">
+    <meta property="og:image" content="https://khoy2k.github.io/images/multi-uav/drone_build_1.jpg">
+    <meta name="twitter:card" content="summary_large_image">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Oswald:wght@600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-    <style>
-        /* Cinematic / Purple Glow — matches homepage */
-        :root {
-            --bg-color: #070709;
-            --surface-color: #0F0F12;
-            --text-primary: #EDECEA;
-            --text-secondary: rgba(237,236,234,0.42);
-            --accent-color: #7C3AED;
-            --accent-purple: #7C3AED;
-            --border-color: rgba(255,255,255,0.06);
-            --tag-bg: rgba(124,58,237,0.12);
-            --tag-text: rgba(196,181,253,0.8);
-            --gold-color: rgba(196,181,253,0.65);
-        }
-        html { scroll-behavior: smooth; }
-        * { box-sizing: border-box; }
-        body { margin: 0; font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-primary); line-height: 1.6; -webkit-font-smoothing: antialiased; }
-        /* Film grain */
-        body::after { content: ''; position: fixed; top: -50%; left: -50%; width: 200%; height: 200%; pointer-events: none; z-index: 9997; opacity: 0.04; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='250' height='250' filter='url(%23n)'/%3E%3C/svg%3E"); animation: filmGrain 0.35s steps(1) infinite; }
-        @keyframes filmGrain { 0% { transform:translate(0,0) } 20% { transform:translate(-3%,-2%) } 40% { transform:translate(2%,3%) } 60% { transform:translate(-2%,1%) } 80% { transform:translate(3%,-3%) } 100% { transform:translate(1%,2%) } }
-        a { color: #A78BFA; text-decoration: none; transition: color 0.2s; }
-        a:hover { color: rgba(196,181,253,1); }
-        .container { max-width: 920px; margin: 0 auto; padding: 4rem 2rem 6rem; }
-        .back-link { display: inline-flex; align-items: center; gap: 0.5rem; font-family: 'Roboto Mono', monospace; font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(196,181,253,0.5); margin-bottom: 2.5rem; }
-        .back-link:hover { color: rgba(196,181,253,0.85); }
-        .eyebrow { font-family: 'Roboto Mono', monospace; color: rgba(196,181,253,0.55); font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 1rem; }
-        h1 { font-family: 'Oswald', sans-serif; font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; line-height: 0.95; color: var(--text-primary); margin: 0 0 1.5rem; }
-        h2 { font-family: 'Oswald', sans-serif; font-size: 1.1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-primary); margin: 0 0 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid rgba(255,255,255,0.06); }
-        h3 { font-family: 'Oswald', sans-serif; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(237,236,234,0.7); margin: 1.5rem 0 0.6rem; }
-        p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.8; margin-bottom: 1rem; }
-        li { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.8; }
-        .lead { max-width: 760px; color: rgba(237,236,234,0.65); font-size: 1rem; font-weight: 400; line-height: 1.85; margin-bottom: 2rem; }
-        section { margin-top: 3.5rem; }
-        ul { padding-left: 1.25rem; }
-        .tech-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.2rem 0 2rem; }
-        .tag { background: var(--tag-bg); color: var(--tag-text); padding: 0.28rem 0.8rem; font-family: 'Roboto Mono', monospace; font-size: 0.7rem; letter-spacing: 0.06em; border: 1px solid rgba(124,58,237,0.2); }
-        .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 0.85rem; margin: 1.25rem 0 2rem; }
-        .metric-card { min-height: 100px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid rgba(124,58,237,0.25); background: linear-gradient(160deg, rgba(124,58,237,0.08), rgba(7,7,9,0.6)); padding: 1rem; }
-        .metric-card-accent { border-color: rgba(124,58,237,0.5); background: linear-gradient(160deg, rgba(124,58,237,0.16), rgba(7,7,9,0.7)); box-shadow: 0 0 20px rgba(124,58,237,0.08); }
-        .metric-value, .metric-card strong { display: block; color: var(--text-primary); font-family: 'Oswald', sans-serif; font-size: 2rem; line-height: 1; font-weight: 700; }
-        .metric-label, .metric-card > span:not(.metric-value) { margin-top: 0.75rem; color: rgba(196,181,253,0.45); font-family: 'Roboto Mono', monospace; font-size: 0.68rem; line-height: 1.35; text-transform: uppercase; letter-spacing: 0.1em; }
-        .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
-        table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-        th { text-align: left; padding: 0.65rem 0.85rem; font-family: 'Roboto Mono', monospace; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(196,181,253,0.45); border-bottom: 1px solid rgba(255,255,255,0.06); }
-        td { padding: 0.65rem 0.85rem; color: rgba(237,236,234,0.4); border-bottom: 1px solid rgba(255,255,255,0.04); vertical-align: top; line-height: 1.6; }
-        tr:last-child td { border-bottom: none; }
-        td:first-child { color: rgba(196,181,253,0.65); font-family: 'Roboto Mono', monospace; font-size: 0.75rem; font-weight: 500; white-space: nowrap; }
-        .evidence-label { font-family: 'Roboto Mono', monospace; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.18em; color: rgba(196,181,253,0.45); margin: 2rem 0 0.5rem; }
-        .figure-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
-        .diagram { border: 1px solid rgba(255,255,255,0.06); background: var(--surface-color); padding: 1.25rem; margin: 1.5rem 0; }
-        .diagram-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.75rem; align-items: center; margin-bottom: 0.75rem; }
-        .diagram-row:last-child { margin-bottom: 0; }
-        .diagram-node { min-height: 72px; display: flex; align-items: center; justify-content: center; text-align: center; border: 1px solid rgba(124,58,237,0.28); padding: 0.75rem; color: var(--text-primary); background: rgba(124,58,237,0.08); font-family: 'Roboto Mono', monospace; font-size: 0.72rem; }
-        .diagram-arrow { text-align: center; color: rgba(237,236,234,0.25); font-family: 'Roboto Mono', monospace; }
-        .note-box { border: 1px solid rgba(124,58,237,0.25); background: rgba(124,58,237,0.06); padding: 1rem 1.25rem; color: rgba(237,236,234,0.45); font-size: 0.9rem; line-height: 1.75; }
-        .snapshot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin: 2rem 0 3rem; }
-        .snapshot-item { border: 1px solid rgba(255,255,255,0.06); background: var(--surface-color); padding: 1rem; }
-        .snapshot-label { display: block; font-family: 'Roboto Mono', monospace; color: rgba(196,181,253,0.45); font-size: 0.68rem; margin-bottom: 0.35rem; text-transform: uppercase; letter-spacing: 0.1em; }
-        .snapshot-value { color: var(--text-primary); font-weight: 600; }
-        .toc { position: fixed; right: 1.5rem; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 0.4rem; z-index: 50; }
-        .toc a { font-family: 'Roboto Mono', monospace; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(237,236,234,0.2); text-decoration: none; padding: 0.18rem 0 0.18rem 0.75rem; border-left: 2px solid transparent; transition: color 0.2s, border-color 0.2s; white-space: nowrap; display: block; }
-        .toc a:hover { color: rgba(237,236,234,0.6); border-left-color: rgba(255,255,255,0.12); }
-        .toc a.active { color: rgba(196,181,253,0.8); border-left-color: #A78BFA; }
-        @media (max-width: 1180px) { .toc { display: none; } }
-        @media (max-width: 760px) { .container { padding: 3rem 1.25rem 5rem; } h1 { font-size: 2.2rem; } .diagram-row { grid-template-columns: 1fr; } .diagram-arrow { transform: rotate(90deg); } }
-        img { max-width: 100%; height: auto; display: block; }
-        figure { margin: 2rem 0; }
-        figure img { width: 100%; height: auto; }
-        figcaption { font-family: 'Roboto Mono', monospace; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(237,236,234,0.25); margin-top: 0.6rem; }
-        .project-figure { margin: 2rem 0; }
-        .project-figure img { width: 100%; height: auto; border: 1px solid rgba(255,255,255,0.05); }
-        .project-figure figcaption { font-family: 'Roboto Mono', monospace; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(237,236,234,0.22); margin-top: 0.5rem; }
-
-        /* Next project section */
-        .next-project-section {
-            margin-top: 5rem;
-            padding-top: 3rem;
-            border-top: 1px solid rgba(255,255,255,0.06);
-        }
-        .next-project-label {
-            font-family: 'Roboto Mono', monospace;
-            font-size: 0.58rem;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            color: rgba(196,181,253,0.45);
-            margin-bottom: 1.5rem;
-        }
-        .next-proj-card {
-            display: flex;
-            gap: 2rem;
-            align-items: center;
-            border: 1px solid rgba(255,255,255,0.06);
-            background: #0A0A0A;
-            padding: 1.5rem 2rem 1.5rem 1.5rem;
-            text-decoration: none;
-            transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
-                cursor: pointer;
-        }
-        .next-proj-card:hover {
-            border-color: rgba(124,58,237,0.55);
-            box-shadow: 0 0 28px rgba(124,58,237,0.09), inset 0 0 20px rgba(124,58,237,0.03);
-            background: rgba(124,58,237,0.04);
-        }
-        .next-proj-card:hover .next-proj-num {
-            background: #7C3AED;
-            color: #fff;
-            border-color: #7C3AED;
-        }
-        .next-proj-card:hover .next-proj-illus svg {
-            color: #A78BFA;
-            filter: drop-shadow(0 0 8px rgba(124,58,237,0.45));
-        }
-        .next-proj-num {
-            font-family: 'Roboto Mono', monospace;
-            font-size: 0.58rem;
-            letter-spacing: 0.12em;
-            border: 1px solid rgba(255,255,255,0.12);
-            color: rgba(237,236,234,0.35);
-            padding: 0.25rem 0.5rem;
-            align-self: flex-start;
-            flex-shrink: 0;
-            transition: all 0.25s ease;
-        }
-        .next-proj-illus {
-            width: 80px;
-            height: 80px;
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: rgba(237,236,234,0.25);
-        }
-        .next-proj-illus svg {
-            width: 100%;
-            height: 100%;
-            transition: color 0.25s ease, filter 0.25s ease;
-        }
-        .next-proj-info { flex: 1; min-width: 0; }
-        .next-proj-title {
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.15rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.07em;
-            color: var(--text-primary);
-            margin-bottom: 0.4rem;
-            line-height: 1.1;
-        }
-        .next-proj-desc {
-            font-size: 0.78rem;
-            color: rgba(237,236,234,0.35);
-            line-height: 1.65;
-            margin: 0;
-        }
-        .next-proj-arrow {
-            font-size: 1rem;
-            color: rgba(237,236,234,0.2);
-            flex-shrink: 0;
-            transition: color 0.25s ease, transform 0.25s ease;
-        }
-        .next-proj-card:hover .next-proj-arrow {
-            color: rgba(196,181,253,0.7);
-            transform: translateX(4px);
-        }
-    </style>
+    <link rel="stylesheet" href="css/project.css">
 </head>
 <body>
     <main class="container">
         <a href="index.html#projects" class="back-link">&larr; Back to Projects</a>
 
-        <div class="eyebrow">Jan 2026 – Present</div>
+        <div class="eyebrow">Jan 2026 &ndash; May 2026</div>
         <h1>Multimodal UAV Control via Voice and SSVEP</h1>
         <p class="lead">
             A custom UAV testbed for hands free drone control, integrating voice recognition
@@ -198,7 +45,8 @@
         <section>
             <h2>Overview</h2>
             <p>
-                Presented at the UW Undergraduate Symposium by a four person interdisciplinary team:
+                Presented as a first-author poster at the UW Undergraduate Research Symposium (Spring 2026,
+                advisor: John Raiti) by a four person interdisciplinary team:
                 one Aeronautics & Astronautics student (me), one ECE student, one CS student,
                 and one Biochemistry student.
             </p>
@@ -228,12 +76,12 @@
                 </div>
                 <div class="metric-card">
                     <span class="metric-value">UW</span>
-                    <span class="metric-label">Undergraduate Symposium</span>
+                    <span class="metric-label">Undergraduate Research Symposium</span>
                 </div>
             </div>
 
             <figure class="project-figure">
-                <img src="images/multi-uav/drone_build_1.jpg" alt="Assembled UAV testbed, top-down view showing flight controller, ESC, motors, and propellers">
+                <img loading="lazy" decoding="async" src="images/multi-uav/drone_build_1.jpg" alt="Assembled UAV testbed, top-down view showing flight controller, ESC, motors, and propellers">
                 <figcaption>Assembled UAV testbed. DolphinRC F405 V3 flight controller and ESC stack visible at center.</figcaption>
             </figure>
         </section>
@@ -309,11 +157,11 @@
 
             <div class="figure-grid">
                 <figure class="project-figure">
-                    <img src="images/multi-uav/drone_build_2.jpg" alt="UAV testbed side view showing battery, receiver, and wiring layout">
+                    <img loading="lazy" decoding="async" src="images/multi-uav/drone_build_2.jpg" alt="UAV testbed side view showing battery, receiver, and wiring layout">
                     <figcaption>Side view showing battery mounting, receiver placement, and wiring harness.</figcaption>
                 </figure>
                 <figure class="project-figure">
-                    <img src="images/multi-uav/drone_build_3.jpg" alt="UAV testbed angled view showing full airframe and propeller configuration">
+                    <img loading="lazy" decoding="async" src="images/multi-uav/drone_build_3.jpg" alt="UAV testbed angled view showing full airframe and propeller configuration">
                     <figcaption>Angled view of the completed airframe with propellers installed.</figcaption>
                 </figure>
             </div>
@@ -326,12 +174,12 @@
                 <li>Project code repository with software integration, command routing, and latency measurement scripts.</li>
                 <li>Latency measurement data comparing voice only, SSVEP only, and multimodal control modes.</li>
                 <li>Baseline RC flight demonstration video showing successful takeoff, hover, directional control, and landing.</li>
-                <li>UW Undergraduate Symposium poster presented at the Spring 2026 symposium.</li>
+                <li>UW Undergraduate Research Symposium poster presented at the Spring 2026 symposium.</li>
             </ul>
 
             <figure class="project-figure poster-figure">
-                <img src="images/multi-uav/uav_poster_final.png" alt="UW Undergraduate Symposium poster for the safer multimodal drone control system">
-                <figcaption>UW Undergraduate Symposium poster. Spring 2026.</figcaption>
+                <img loading="lazy" decoding="async" src="images/multi-uav/uav_poster_final.png" alt="UW Undergraduate Research Symposium poster for the safer multimodal drone control system">
+                <figcaption>UW Undergraduate Research Symposium poster. Spring 2026.</figcaption>
             </figure>
         </section>
 
@@ -358,7 +206,7 @@
                     <tbody>
                         <tr>
                             <td>Accuracy</td>
-                            <td>97.8%</td>
+                            <td>98.9%</td>
                             <td>95.4%</td>
                             <td>98.8%</td>
                         </tr>
@@ -385,27 +233,27 @@
             </div>
 
             <figure class="project-figure">
-                <img src="images/multi-uav/comparison_mean_latency.png" alt="Mean latency comparison across voice only, SSVEP only, and multimodal modes">
+                <img loading="lazy" decoding="async" src="images/multi-uav/comparison_mean_latency.png" alt="Mean latency comparison across voice only, SSVEP only, and multimodal modes">
                 <figcaption>Mean command-to-motion latency comparison across the three control modes.</figcaption>
             </figure>
 
             <figure class="project-figure">
-                <img src="images/multi-uav/comparison_boxplot.png" alt="Latency distribution boxplot across control modes">
+                <img loading="lazy" decoding="async" src="images/multi-uav/comparison_boxplot.png" alt="Latency distribution boxplot across control modes">
                 <figcaption>Latency distribution showing spread and variability across control modes.</figcaption>
             </figure>
 
             <figure class="project-figure">
-                <img src="images/multi-uav/comparison_rejection.png" alt="Rejected command comparison showing safety verification behavior">
+                <img loading="lazy" decoding="async" src="images/multi-uav/comparison_rejection.png" alt="Rejected command comparison showing safety verification behavior">
                 <figcaption>Rejected commands as evidence of the safety verification logic: commands are discarded when multimodal agreement is not satisfied.</figcaption>
             </figure>
 
             <figure class="project-figure">
-                <img src="images/multi-uav/comparison_accuracy.png" alt="Accuracy comparison across voice only, SSVEP only, and multimodal modes">
+                <img loading="lazy" decoding="async" src="images/multi-uav/comparison_accuracy.png" alt="Accuracy comparison across voice only, SSVEP only, and multimodal modes">
                 <figcaption>Accuracy comparison across the three control modes.</figcaption>
             </figure>
 
             <figure class="project-figure">
-                <img src="images/multi-uav/comparison_per_command.png" alt="Per-command comparison across the tested drone commands">
+                <img loading="lazy" decoding="async" src="images/multi-uav/comparison_per_command.png" alt="Per-command comparison across the tested drone commands">
                 <figcaption>Per-command analysis showing how individual command behavior differs across control modes.</figcaption>
             </figure>
         </section>
@@ -427,38 +275,38 @@
             </p>
 
             <figure class="project-figure">
-                <img src="images/multi-uav/voice_only_bar.png" alt="Voice only mean command-to-motion latency per command">
+                <img loading="lazy" decoding="async" src="images/multi-uav/voice_only_bar.png" alt="Voice only mean command-to-motion latency per command">
                 <figcaption>Voice only latency baseline, used to contextualize the shift from real-time EEG acquisition to keyboard-simulated SSVEP validation.</figcaption>
             </figure>
 
             <div class="figure-grid">
                 <figure class="project-figure">
-                    <img src="images/multi-uav/voice_only_boxplot.png" alt="Voice only latency distribution per command">
+                    <img loading="lazy" decoding="async" src="images/multi-uav/voice_only_boxplot.png" alt="Voice only latency distribution per command">
                     <figcaption>Voice only latency distribution showing per-command variability and outliers.</figcaption>
                 </figure>
                 <figure class="project-figure">
-                    <img src="images/multi-uav/voice_only_trials.png" alt="Voice only latency across all trials with outlier and misclassification markers">
+                    <img loading="lazy" decoding="async" src="images/multi-uav/voice_only_trials.png" alt="Voice only latency across all trials with outlier and misclassification markers">
                     <figcaption>Trial-level latency for voice only mode. One misclassification (UP trial 1, executed as STOP) and one outlier (UP trial 5, 4.999 s) reported for transparency.</figcaption>
                 </figure>
             </div>
         </section>
 
         <section>
-            <h2>Next Steps</h2>
+            <h2>Future Work</h2>
             <p>
-                Following the UW Undergraduate Symposium presentation, the project is transitioning
-                toward an undergraduate thesis. The thesis will extend the bench-level validation
-                work into a full flight-condition evaluation of the multimodal pipeline.
+                The project concluded with the UW Undergraduate Research Symposium presentation
+                in Spring 2026. Validation stayed at the bench level, so the multimodal pipeline
+                was not evaluated under flight conditions.
             </p>
             <p>
-                Immediate hardware priorities include resolving the UART integration issue to
-                restore a reliable manual RC override path, and improving real-time EEG signal
-                quality through better electrode placement and noise shielding.
+                A follow-up would first need to resolve the UART integration issue to restore a
+                reliable manual RC override path, and improve real-time EEG signal quality through
+                better electrode placement and noise shielding.
             </p>
             <p>
-                For flight-condition latency measurement, the plan is to mount the UAV on a
-                6 DOF gimbal to enable controlled motion testing in a constrained environment.
-                This allows latency and command accuracy to be measured under actual flight
+                The natural next experiment would be flight-condition latency measurement with the UAV
+                mounted on a 6 DOF gimbal for controlled motion testing in a constrained environment.
+                That would allow latency and command accuracy to be measured under actual flight
                 dynamics without the safety constraints of free flight, and with live SSVEP
                 classification rather than keyboard-simulated inputs.
             </p>
@@ -499,7 +347,7 @@
         <div class="next-project-section">
             <div class="next-project-label">Next Project</div>
             <a href="k-capstone-project.html" class="next-proj-card">
-                <span class="next-proj-num">04.0</span>
+                <span class="next-proj-num">03.0</span>
                 <div class="next-proj-illus">
                     <svg viewBox="0 0 140 140" fill="none" stroke="currentColor" stroke-width="1.2" xmlns="http://www.w3.org/2000/svg">
                                 <rect x="48" y="12" width="44" height="26" rx="2"/>

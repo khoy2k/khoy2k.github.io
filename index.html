@@ -4,768 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Who Kang | Aerospace Engineering Portfolio</title>
+    <meta name="description" content="Aerospace engineering portfolio of Who Kang: FAA A&amp;P certified UW Aeronautics &amp; Astronautics student working on UAV testbeds, rocketry, and composite manufacturing.">
+    <link rel="canonical" href="https://khoy2k.github.io/">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#070709">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Who Kang">
+    <meta property="og:title" content="Who Kang | Aerospace Engineering Portfolio">
+    <meta property="og:description" content="Aerospace engineering portfolio of Who Kang: FAA A&amp;P certified UW Aeronautics &amp; Astronautics student working on UAV testbeds, rocketry, and composite manufacturing.">
+    <meta property="og:url" content="https://khoy2k.github.io/">
+    <meta property="og:image" content="https://khoy2k.github.io/images/hero-bg.jpg">
+    <meta name="twitter:card" content="summary_large_image">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Oswald:wght@600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
     
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
 
-    <style>
-        /* CSS Variables - Cinematic / Purple Glow */
-        :root {
-            --bg-color: #070709;
-            --surface-color: #0F0F12;
-            --text-primary: #EDECEA;
-            --text-secondary: rgba(237, 236, 234, 0.38);
-            --accent-color: #EDECEA;
-            --accent-purple: #7C3AED;
-            --glow-purple: rgba(124, 58, 237, 0.22);
-            --glow-purple-soft: rgba(124, 58, 237, 0.08);
-            --border-color: rgba(255, 255, 255, 0.06);
-            --tag-bg: rgba(124, 58, 237, 0.1);
-            --tag-text: rgba(196, 181, 253, 0.7);
-            --gold-color: rgba(237, 236, 234, 0.4);
-        }
-
-        /* Smooth scroll */
-        html { scroll-behavior: smooth; }
-
-        /* Reset & Base Styles */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-primary);
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* Film grain overlay */
-        body::after {
-            content: '';
-            position: fixed;
-            top: -50%; left: -50%;
-            width: 200%; height: 200%;
-            pointer-events: none;
-            z-index: 9997;
-            opacity: 0.045;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='250' height='250' filter='url(%23n)'/%3E%3C/svg%3E");
-            animation: filmGrain 0.35s steps(1) infinite;
-        }
-        @keyframes filmGrain {
-            0%   { transform: translate(0, 0) }
-            20%  { transform: translate(-3%, -2%) }
-            40%  { transform: translate(2%, 3%) }
-            60%  { transform: translate(-2%, 1%) }
-            80%  { transform: translate(3%, -3%) }
-            100% { transform: translate(1%, 2%) }
-        }
-
-        h1, h2, h3, h4 {
-            font-weight: 700;
-            line-height: 1.2;
-            margin-bottom: 1rem;
-            color: var(--text-primary);
-        }
-
-        h2 {
-            font-family: 'Oswald', sans-serif;
-            font-size: clamp(3.2rem, 6vw, 5.5rem);
-            text-transform: uppercase;
-            letter-spacing: 0.03em;
-            line-height: 0.92;
-            font-weight: 700;
-            margin-bottom: 0;
-        }
-
-        h3 {
-            font-family: 'Oswald', sans-serif;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        p {
-            margin-bottom: 1rem;
-            color: var(--text-secondary);
-        }
-
-        a {
-            color: var(--text-primary);
-            text-decoration: none;
-            transition: color 0.2s ease;
-        }
-
-        a:hover {
-            color: rgba(237,236,234,0.6);
-        }
-
-        /* Layout */
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-
-        section {
-            padding: 7rem 0;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-        }
-
-        /* Hero HUD overlay */
-        .hero-hud {
-            position: absolute;
-            right: -4%;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 46%;
-            z-index: 2;
-            pointer-events: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .hero-globe {
-            width: 100%;
-            height: auto;
-            opacity: 0.72;
-            mix-blend-mode: screen;
-            filter: brightness(0.9) contrast(1.1);
-        }
-
-        /* Navigation */
-        nav {
-            background-color: transparent;
-            border-bottom: 1px solid transparent;
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 100;
-            padding: 1.5rem 0;
-            transition: background 0.35s ease, border-color 0.35s ease;
-        }
-
-        nav.scrolled {
-            background: rgba(7, 7, 9, 0.72);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border-bottom-color: rgba(255,255,255,0.05);
-        }
-
-        .nav-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .nav-logo {
-            font-family: 'Roboto Mono', monospace;
-            font-weight: 500;
-            font-size: 0.7rem;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            border: 1px solid rgba(255,255,255,0.22);
-            padding: 0.45rem 0.75rem;
-            color: var(--text-primary);
-        }
-        .nav-logo .dot { display: none; }
-
-        /* Purple glow on any element using accent-purple color */
-        .exp-category,
-        .proj-num,
-        .section-number,
-        .hero-label,
-        .nav-links a:hover,
-        .toc a.active,
-        .exp-toggle.active {
-            text-shadow: 0 0 12px rgba(124, 58, 237, 0.55), 0 0 28px rgba(124, 58, 237, 0.22);
-        }
-
-        /* Tag text glow */
-        .tag {
-            text-shadow: 0 0 8px rgba(124, 58, 237, 0.4);
-        }
-
-        /* Purple glow utility: any element with color set to accent-purple */
-        [style*="color: var(--accent-purple)"],
-        [style*="color:#7C3AED"],
-        [style*="color: #7C3AED"] {
-            text-shadow: 0 0 12px rgba(124, 58, 237, 0.55);
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 2.5rem;
-        }
-
-        .nav-links a {
-            font-family: 'Roboto Mono', monospace;
-            font-size: 0.65rem;
-            font-weight: 400;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: rgba(237,236,234,0.45);
-            margin-left: 0;
-        }
-
-        .nav-links a:hover {
-            color: var(--text-primary);
-        }
-
-        /* Hero Section */
-        #hero {
-            position: relative;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            overflow: hidden;
-            padding: 0;
-            border-bottom: none;
-        }
-
-        .hero-parallax-bg {
-            position: absolute;
-            inset: -20% 0;
-            background-image: url('images/hero-bg.png?v=1778849339');
-            background-size: cover;
-            background-position: 65% center;
-            will-change: transform;
-            z-index: 0;
-        }
-
-        .hero-overlay {
-            position: absolute;
-            inset: 0;
-            background:
-                radial-gradient(ellipse at 50% 100%, rgba(100, 40, 220, 0.14) 0%, transparent 60%),
-                radial-gradient(ellipse at 60% 50%, transparent 30%, rgba(7,7,9,0.38) 100%),
-                linear-gradient(to bottom, rgba(7,7,9,0.05) 0%, rgba(7,7,9,0.22) 55%, rgba(7,7,9,0.88) 100%);
-            z-index: 1;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 3;
-            padding: 14rem 0 8rem;
-            width: 100%;
-        }
-
-        .hero-label {
-            font-family: 'Roboto Mono', monospace;
-            font-size: 0.65rem;
-            letter-spacing: 0.3em;
-            text-transform: uppercase;
-            color: rgba(237,236,234,0.35);
-            margin-bottom: 1.5rem;
-        }
-
-        #hero h1 {
-            font-family: 'Oswald', sans-serif;
-            font-size: clamp(3.8rem, 9vw, 8.5rem);
-            font-weight: 700;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            line-height: 0.92;
-            margin-bottom: 2.5rem;
-            text-shadow: none;
-            color: var(--text-primary);
-        }
-
-        .hero-tagline {
-            font-family: 'Inter', sans-serif;
-            font-size: 1.05rem;
-            font-weight: 300;
-            color: #A78BFA;
-            text-shadow: 0 0 18px rgba(124,58,237,0.5);
-            letter-spacing: 0.02em;
-            margin-bottom: 1.2rem;
-            margin-top: 0.5rem;
-        }
-
-        .subheadline {
-            font-family: 'Roboto Mono', monospace;
-            font-size: 0.65rem;
-            letter-spacing: 0.25em;
-            text-transform: uppercase;
-            color: rgba(237,236,234,0.38);
-            margin-bottom: 2.5rem;
-        }
-
-        .hero-intro {
-            font-size: 0.88rem;
-            font-weight: 300;
-            max-width: 520px;
-            margin-bottom: 3rem;
-            line-height: 1.75;
-            color: rgba(237,236,234,0.52);
-        }
-
-        .section-intro {
-            max-width: 640px;
-            font-size: 0.85rem;
-            font-weight: 300;
-            line-height: 1.8;
-            color: rgba(237,236,234,0.35);
-        }
-
-        /* Buttons */
-        .btn {
-            display: inline-block;
-            padding: 0.65rem 1.6rem;
-            font-family: 'Roboto Mono', monospace;
-            font-weight: 400;
-            font-size: 0.65rem;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            border-radius: 0;
-            transition: all 0.25s ease;
-        }
-
-        .btn-primary {
-            background-color: var(--text-primary);
-            color: #080808;
-            border: 1px solid var(--text-primary);
-        }
-
-        .btn-primary:hover {
-            background-color: transparent;
-            color: var(--text-primary);
-        }
-
-        .btn-secondary {
-            background-color: transparent;
-            color: rgba(237,236,234,0.55);
-            border: 1px solid rgba(255,255,255,0.12);
-            margin-left: 1rem;
-        }
-
-        .btn-secondary:hover {
-            border-color: rgba(255,255,255,0.4);
-            color: var(--text-primary);
-        }
-
-        /* Skills/Arsenal Section */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .skill-category h3 {
-            font-size: 0.62rem;
-            text-transform: uppercase;
-            letter-spacing: 0.22em;
-            color: rgba(237,236,234,0.3);
-            margin-bottom: 1.2rem;
-            font-family: 'Roboto Mono', monospace;
-            font-weight: 400;
-        }
-
-        .skill-list {
-            list-style: none;
-        }
-
-        .skill-list li {
-            margin-bottom: 0.5rem;
-            font-weight: 500;
-        }
-
-        /* Projects Section — Horizontal Card Rail */
-        #projects { overflow: hidden; }
-
-        .projects-scroll-wrapper {
-            margin-top: 3rem;
-            margin-left: -2rem;
-            margin-right: -2rem;
-            overflow-x: auto;
-            overflow-y: hidden;
-            padding: 0 2rem 1.5rem;
-            scrollbar-width: thin;
-            scrollbar-color: #4B2E83 #1A1D24;
-            cursor: grab;
-            user-select: none;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .projects-scroll-wrapper:active { cursor: grabbing; }
-
-        .projects-track {
-            display: flex;
-            gap: 0;
-            width: max-content;
-        }
-
-        .proj-card {
-            width: 255px;
-            height: 375px;
-            background: #0A0A0A;
-            border: 1px solid rgba(255,255,255,0.06);
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            cursor: pointer;
-            flex-shrink: 0;
-            transition: border-color 0.3s ease;
-            text-decoration: none;
-            color: inherit;
-            overflow: hidden;
-        }
-
-        .proj-card + .proj-card { margin-left: -1px; }
-        .proj-card:hover { border-color: rgba(255,255,255,0.18); z-index: 1; }
-        .proj-card.active { border-color: rgba(255,255,255,0.55); z-index: 2; }
-
-        .proj-num {
-            position: absolute;
-            top: 14px;
-            left: 14px;
-            font-family: 'Roboto Mono', monospace;
-            font-size: 0.62rem;
-            letter-spacing: 0.15em;
-            background: transparent;
-            color: rgba(237,236,234,0.22);
-            padding: 3px 9px;
-            border: 1px solid rgba(255,255,255,0.08);
-            transition: all 0.3s;
-        }
-
-        .proj-card.active .proj-num {
-            background: var(--text-primary);
-            color: #080808;
-            border-color: var(--text-primary);
-        }
-
-        .proj-illustration {
-            flex: none;
-            height: 220px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 2.5rem 2rem 1rem;
-        }
-
-        .proj-illustration svg {
-            width: 100%;
-            max-width: 145px;
-            height: auto;
-            color: rgba(255,255,255,0.1);
-            transition: color 0.3s ease, filter 0.3s ease;
-        }
-
-        .proj-card.active .proj-illustration svg {
-            color: rgba(237,236,234,0.75);
-            filter: drop-shadow(0 0 12px rgba(255,255,255,0.12));
-        }
-
-        .proj-card:hover:not(.active) .proj-illustration svg { color: rgba(255,255,255,0.22); }
-
-        .proj-title {
-            font-family: 'Oswald', sans-serif;
-            font-size: 0.85rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--text-primary);
-            margin-bottom: 0.5rem;
-            line-height: 1.2;
-        }
-
-        .proj-body {
-            padding: 1.2rem;
-            border-top: 1px solid rgba(255,255,255,0.06);
-            height: 148px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: border-color 0.3s;
-        }
-
-        .proj-card.active .proj-body { border-top-color: rgba(255,255,255,0.3); }
-
-        .proj-desc {
-            font-size: 0.78rem;
-            font-weight: 300;
-            color: rgba(237,236,234,0.22);
-            line-height: 1.6;
-            margin: 0;
-            transition: color 0.3s;
-            display: -webkit-box;
-            -webkit-line-clamp: 4;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        .proj-card.active .proj-desc { color: rgba(237,236,234,0.7); }
-        .proj-card:hover:not(.active) .proj-desc { color: rgba(237,236,234,0.38); }
-
-        .proj-action {
-            margin-top: 0.75rem;
-            font-family: 'Roboto Mono', monospace;
-            font-size: 0.62rem;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: rgba(255,255,255,0.1);
-            transition: color 0.3s;
-            text-decoration: none;
-        }
-
-        .proj-card.active .proj-action { color: var(--text-primary); }
-        .proj-card:hover:not(.active) .proj-action { color: rgba(255,255,255,0.3); }
-
-        /* Step 4: card entrance animation — set initial hidden state */
-        .proj-card {
-            opacity: 0;
-            transform: translateX(-30px);
-        }
-
-        /* ── Section Header Pattern ── */
-        .section-header { margin-bottom: 4rem; }
-
-        /* ── Experience Section Layout ── */
-        #experience { padding: 7rem 0; }
-
-        .exp-list { border-top: 1px solid rgba(255,255,255,0.06); }
-
-        .exp-entry {
-            border-bottom: 1px solid rgba(255,255,255,0.06);
-            cursor: pointer;
-            position: relative;
-            transition: background 0.3s ease, border-left-color 0.3s ease;
-            border-left: 2px solid transparent;
-        }
-
-        .exp-entry:hover {
-            background: linear-gradient(90deg, rgba(124,58,237,0.06) 0%, transparent 70%);
-            border-left-color: rgba(124,58,237,0.7);
-        }
-
-        .exp-entry:hover .exp-toggle {
-            border-color: rgba(124,58,237,0.6);
-            color: #A78BFA;
-            box-shadow: 0 0 12px rgba(124,58,237,0.35);
-        }
-
-        .exp-row {
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-            padding: 1.8rem 1.5rem 1.8rem 1.8rem;
-        }
-
-        .exp-left {
-            flex: 1;
-            min-width: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 0.4rem;
-        }
-
-        .exp-category {
-            font-family: 'Roboto Mono', monospace;
-            font-size: 0.52rem;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            color: var(--accent-purple);
-            opacity: 0.8;
-        }
-
-        .exp-title {
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.05rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.07em;
-            color: var(--text-primary);
-            line-height: 1.1;
-        }
-
-        .exp-right {
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-            flex-shrink: 0;
-        }
-
-        .exp-meta {
-            font-family: 'Roboto Mono', monospace;
-            font-size: 0.58rem;
-            letter-spacing: 0.08em;
-            color: rgba(237,236,234,0.28);
-            text-align: right;
-            line-height: 1.6;
-        }
-
-        .exp-toggle {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-family: 'Roboto Mono', monospace;
-            font-size: 0.52rem;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: rgba(237,236,234,0.38);
-            border: 1px solid rgba(255,255,255,0.1);
-            padding: 0.45rem 0.85rem;
-            white-space: nowrap;
-            transition: all 0.25s ease;
-            user-select: none;
-        }
-
-        .exp-toggle-icon {
-            font-size: 0.9rem;
-            line-height: 1;
-            transition: transform 0.3s ease;
-        }
-
-        .exp-entry.open .exp-toggle-icon {
-            transform: rotate(45deg);
-        }
-
-        .exp-entry.open .exp-toggle {
-            border-color: rgba(124,58,237,0.5);
-            color: #A78BFA;
-        }
-
-        .exp-body {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .exp-entry.open .exp-body {
-            max-height: 200px;
-        }
-
-        .exp-desc {
-            font-size: 0.8rem;
-            font-weight: 300;
-            color: rgba(237,236,234,0.45);
-            line-height: 1.8;
-            padding: 0 1.8rem 1.8rem 1.8rem;
-            margin: 0;
-        }
-
-        /* ── Purple Glow on Project Cards ── */
-        .proj-card.active {
-            border-color: rgba(124,58,237,0.65);
-            box-shadow: 0 0 35px rgba(124,58,237,0.1), inset 0 0 25px rgba(124,58,237,0.03);
-        }
-        .proj-card:hover { border-color: rgba(124,58,237,0.28); }
-
-        .proj-card.active .proj-num {
-            background: var(--accent-purple);
-            color: #fff;
-            border-color: var(--accent-purple);
-        }
-
-        .proj-card.active .proj-illustration svg {
-            color: #A78BFA;
-            filter: drop-shadow(0 0 10px rgba(124,58,237,0.45));
-        }
-
-        .proj-card:hover:not(.active) .proj-illustration svg { color: rgba(167,139,250,0.3); }
-
-        .proj-card.active .proj-body { border-top-color: rgba(124,58,237,0.45); }
-        .proj-card.active .proj-desc { color: rgba(237,236,234,0.68); }
-        .proj-card.active .proj-action { color: #A78BFA; }
-
-
-        /* Leadership Section */
-        .leadership-item {
-            margin-bottom: 3rem;
-            padding-bottom: 3rem;
-            border-bottom: 1px solid rgba(255,255,255,0.04);
-        }
-
-        .leadership-item:last-child { border-bottom: none; }
-
-        .leadership-item h3 {
-            margin-bottom: 0.3rem;
-            font-size: 1.1rem;
-        }
-
-        .leadership-role {
-            font-family: 'Roboto Mono', monospace;
-            font-size: 0.62rem;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: rgba(237,236,234,0.3);
-            margin-bottom: 0.8rem;
-        }
-
-        /* Footer */
-        footer {
-            padding: 8rem 0 5rem;
-            text-align: center;
-            border-top: 1px solid rgba(255,255,255,0.05);
-        }
-
-        .footer-eyebrow {
-            font-family: 'Roboto Mono', monospace;
-            font-size: 0.58rem;
-            letter-spacing: 0.25em;
-            text-transform: uppercase;
-            color: var(--accent-purple);
-            opacity: 0.7;
-            margin-bottom: 1.5rem;
-        }
-
-        footer h2 {
-            margin-bottom: 2rem;
-        }
-
-        .footer-desc {
-            max-width: 520px;
-            margin: 0 auto 3rem;
-            font-size: 0.88rem;
-            line-height: 1.9;
-            color: rgba(237,236,234,0.38);
-        }
-
-        .footer-ctas {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-            margin-bottom: 4rem;
-        }
-
-        .footer-credit {
-            font-size: 0.6rem;
-            font-family: 'Roboto Mono', monospace;
-            letter-spacing: 0.12em;
-            color: rgba(237,236,234,0.18);
-            margin: 0;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            #hero h1 { font-size: clamp(3rem, 15vw, 5rem); }
-            .nav-links { display: none; }
-            .btn-secondary { margin-left: 0; margin-top: 1rem; display: block; width: fit-content; }
-            .hero-content { padding: 10rem 0 6rem; }
-        }
-    </style>
+    <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
 
     <nav>
         <div class="container nav-content">
             <div class="nav-logo">Who Kang<span class="dot">.</span></div>
-            <div class="nav-links">
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+            <div class="nav-links" id="navLinks">
                 <a href="#about">About</a>
                 <a href="#projects">Projects</a>
                 <a href="#experience">Experience</a>
@@ -808,9 +72,10 @@
                 That hands-on maintenance background shapes how I read every design decision — because I have seen what breaks and why.
             </p>
             <p>
-                That perspective carries directly into my current work at UW: building a multimodal UAV testbed around real avionics integration,
+                That perspective carries directly into my research: building a multimodal UAV testbed around real avionics integration at UW,
                 supporting ML-assisted defect inspection workflows for composite manufacturing at the G3MS Lab,
-                and structuring projects around what can actually be tested and flown, not just modeled.
+                and now developing a flat-foldable composite wing at Seoul National University's STAR Lab,
+                always structuring projects around what can actually be tested and flown, not just modeled.
             </p>
             
             <div class="skills-grid">
@@ -855,15 +120,15 @@
                     <div class="exp-row">
                         <div class="exp-left">
                             <div class="exp-category">Research</div>
-                            <div class="exp-title">Undergraduate Research Assistant</div>
+                            <div class="exp-title">Research Intern</div>
                         </div>
                         <div class="exp-right">
-                            <div class="exp-meta">G3MS Lab &mdash; UW<br>Mar 2026 &ndash; Present</div>
+                            <div class="exp-meta">STAR Lab &mdash; Seoul National University<br>Aug 2026 &ndash; Present</div>
                             <div class="exp-toggle"><span class="exp-toggle-icon">&#43;</span> View Details</div>
                         </div>
                     </div>
                     <div class="exp-body">
-                        <p class="exp-desc">Research under Prof. Avin Vijay on automated fiber placement and additive manufacturing. Contributing to ML-based pre-cure AFP defect identification (overlaps, tow misalignment) and processing recycled polymer feedstocks into conductive filament.</p>
+                        <p class="exp-desc">Research under Prof. Jinkyu Yang on a flat-foldable composite wing section for UAVs. Extending the lab's volumetric origami design from an idealized zero-thickness model to CFRP panels with flexible creases, including leading-edge laminate design, mold design for bonding pre-cured shells, and crease specimen fabrication and testing.</p>
                     </div>
                 </div>
 
@@ -871,15 +136,15 @@
                     <div class="exp-row">
                         <div class="exp-left">
                             <div class="exp-category">Research</div>
-                            <div class="exp-title">Undergraduate Researcher</div>
+                            <div class="exp-title">Undergraduate Research Assistant</div>
                         </div>
                         <div class="exp-right">
-                            <div class="exp-meta">College of Engineering Symposium &mdash; UW<br>Jan &ndash; May 2026</div>
+                            <div class="exp-meta">G3MS Lab &mdash; UW<br>Mar 2026 &ndash; Aug 2026</div>
                             <div class="exp-toggle"><span class="exp-toggle-icon">&#43;</span> View Details</div>
                         </div>
                     </div>
                     <div class="exp-body">
-                        <p class="exp-desc">Presented a multimodal UAV project on hands-free control via voice sensing and SSVEP. Contributed to UAV system integration, ESP32 communication, Betaflight control mapping, and bench-level latency testing.</p>
+                        <p class="exp-desc">Research under Prof. Avin Vijay on automated fiber placement and additive manufacturing. Contributed to ML-based pre-cure AFP defect identification (overlaps, tow misalignment) and to processing recycled polymer feedstocks into conductive filament.</p>
                     </div>
                 </div>
 
@@ -962,39 +227,9 @@
             <div class="projects-scroll-wrapper" id="projScroll">
                 <div class="projects-track">
 
-                    <!-- 01 Active Flight Control Rocket -->
-                    <div class="proj-card active" data-href="active-flight-control-rocket.html">
+                    <!-- 01 AFP Defect Detection -->
+                    <div class="proj-card active" data-href="G3MS_Lab_project.html">
                         <span class="proj-num">01.0</span>
-                        <div class="proj-illustration">
-                            <svg viewBox="0 0 140 180" fill="none" stroke="currentColor" stroke-width="1.2" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M8 8 V22 M8 8 H22" stroke-width="0.8"/>
-                                <path d="M132 8 V22 M132 8 H118" stroke-width="0.8"/>
-                                <path d="M8 172 V158 M8 172 H22" stroke-width="0.8"/>
-                                <path d="M132 172 V158 M132 172 H118" stroke-width="0.8"/>
-                                <path d="M70 22 L83 58 L83 132 L70 150 L57 132 L57 58 Z"/>
-                                <circle cx="70" cy="22" r="2.5" fill="currentColor"/>
-                                <line x1="70" y1="22" x2="70" y2="152" stroke-dasharray="5 3" stroke-width="0.7"/>
-                                <path d="M57 110 L34 142 L57 130"/>
-                                <path d="M83 110 L106 142 L83 130"/>
-                                <path d="M62 146 L62 160 Q70 167 78 160 L78 146"/>
-                                <circle cx="34" cy="142" r="3" fill="currentColor"/>
-                                <circle cx="106" cy="142" r="3" fill="currentColor"/>
-                                <circle cx="70" cy="88" r="3" fill="none" stroke-width="1"/>
-                                <line x1="64" y1="88" x2="76" y2="88" stroke-width="0.7"/>
-                                <line x1="70" y1="82" x2="70" y2="94" stroke-width="0.7"/>
-                                <circle cx="70" cy="108" r="2" fill="none"/>
-                            </svg>
-                        </div>
-                        <div class="proj-body">
-                            <div class="proj-title">Active Flight Control Rocket</div>
-                            <p class="proj-desc">ESP32-based PID flight control with active fin actuators, validated in Simulink and targeting a live test launch.</p>
-                            <a class="proj-action" href="active-flight-control-rocket.html">View Project →</a>
-                        </div>
-                    </div>
-
-                    <!-- 02 AFP Defect Detection -->
-                    <div class="proj-card" data-href="G3MS_Lab_project.html">
-                        <span class="proj-num">02.0</span>
                         <div class="proj-illustration">
                             <svg viewBox="0 0 140 140" fill="none" stroke="currentColor" stroke-width="1.2" xmlns="http://www.w3.org/2000/svg">
                                 <g stroke-width="0.9">
@@ -1029,9 +264,9 @@
                         </div>
                     </div>
 
-                    <!-- 03 Multimodal UAV -->
+                    <!-- 02 Multimodal UAV -->
                     <div class="proj-card" data-href="Multi_UAV_project.html">
-                        <span class="proj-num">03.0</span>
+                        <span class="proj-num">02.0</span>
                         <div class="proj-illustration">
                             <svg viewBox="0 0 140 140" fill="none" stroke="currentColor" stroke-width="1.2" xmlns="http://www.w3.org/2000/svg">
                                 <line x1="56" y1="56" x2="28" y2="28"/>
@@ -1056,14 +291,14 @@
                         </div>
                         <div class="proj-body">
                             <div class="proj-title">Multimodal UAV Control</div>
-                            <p class="proj-desc">Custom UAV testbed for hands-free control via voice sensing and SSVEP, with ESP32 and Betaflight integration.</p>
+                            <p class="proj-desc">Hands-free UAV control via voice and SSVEP. First-author poster at the UW Undergraduate Research Symposium.</p>
                             <a class="proj-action" href="Multi_UAV_project.html">View Project →</a>
                         </div>
                     </div>
 
-                    <!-- 04 K-Capstone Robot -->
+                    <!-- 03 K-Capstone Robot -->
                     <div class="proj-card" data-href="k-capstone-project.html">
-                        <span class="proj-num">04.0</span>
+                        <span class="proj-num">03.0</span>
                         <div class="proj-illustration">
                             <svg viewBox="0 0 140 140" fill="none" stroke="currentColor" stroke-width="1.2" xmlns="http://www.w3.org/2000/svg">
                                 <rect x="48" y="12" width="44" height="26" rx="2"/>
@@ -1089,9 +324,9 @@
                         </div>
                     </div>
 
-                    <!-- 05 IREC Rocket -->
+                    <!-- 04 IREC Rocket -->
                     <div class="proj-card" data-href="irec-project.html">
-                        <span class="proj-num">05.0</span>
+                        <span class="proj-num">04.0</span>
                         <div class="proj-illustration">
                             <svg viewBox="0 0 140 140" fill="none" stroke="currentColor" stroke-width="1.2" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M18 122 Q65 18 122 28" stroke-dasharray="5 3" stroke-width="0.9"/>
@@ -1119,9 +354,9 @@
                         </div>
                     </div>
 
-                    <!-- 06 DBF Aircraft -->
+                    <!-- 05 DBF Aircraft -->
                     <div class="proj-card" data-href="dbf-project.html">
-                        <span class="proj-num">06.0</span>
+                        <span class="proj-num">05.0</span>
                         <div class="proj-illustration">
                             <svg viewBox="0 0 140 140" fill="none" stroke="currentColor" stroke-width="1.2" xmlns="http://www.w3.org/2000/svg">
                                 <line x1="70" y1="14" x2="70" y2="126" stroke-dasharray="5 3" stroke-width="0.7"/>
@@ -1144,9 +379,9 @@
                         </div>
                     </div>
 
-                    <!-- 07 NAR Level 1 -->
+                    <!-- 06 NAR Level 1 -->
                     <div class="proj-card" data-href="nar-level-1-project.html">
-                        <span class="proj-num">07.0</span>
+                        <span class="proj-num">06.0</span>
                         <div class="proj-illustration">
                             <svg viewBox="0 0 140 165" fill="none" stroke="currentColor" stroke-width="1.2" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M48 50 Q70 22 92 50"/>
@@ -1317,11 +552,23 @@
         })();
     </script>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-matlab.min.js"></script>
+    <script>
+        // Mobile menu toggle
+        (function () {
+            var nav = document.querySelector('nav');
+            var btn = document.querySelector('.nav-toggle');
+            if (!nav || !btn) return;
+            function setOpen(open) {
+                nav.classList.toggle('menu-open', open);
+                btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                btn.textContent = open ? 'Close' : 'Menu';
+            }
+            btn.addEventListener('click', function () { setOpen(!nav.classList.contains('menu-open')); });
+            nav.querySelectorAll('.nav-links a').forEach(function (a) {
+                a.addEventListener('click', function () { setOpen(false); });
+            });
+        })();
+    </script>
 
 </body>
 </html>

@@ -14,7 +14,6 @@ The site is organized around evidence-based project pages. Each project emphasiz
 
 ## Featured Projects
 
-- **Active Flight Control Rocket** — ESP32-based PID flight control system for high-power rocketry with active fin actuators, Simulink modeling, and a planned test launch.
 - **Multimodal UAV Control via Voice and SSVEP** — UAV command verification testbed integrating voice recognition, SSVEP classification, ESP32 routing, Betaflight configuration, and latency/accuracy validation.
 - **ML-Based Defect Detection for Automated Fiber Placement** — UW G3MS Lab research support in AFP defect documentation, composite prepreg workflows, microscope imaging, and additive manufacturing trials.
 - **Autonomous Patrol Robot Systems Analysis** — K-Capstone feasibility study using survey processing, stakeholder criteria, Python/Pandas analysis, and a weighted Robot Feasibility Index.
@@ -35,16 +34,16 @@ The site is organized around evidence-based project pages. Each project emphasiz
 ## Repository Structure
 
 - `index.html` — homepage and project card overview
-- `active-flight-control-rocket.html` — active flight control rocket project page
 - `Multi_UAV_project.html` — multimodal UAV project page
 - `G3MS_Lab_project.html` — G3MS Lab research page
 - `k-capstone-project.html` — K-Capstone autonomous patrol robot analysis page
 - `irec-project.html` — IREC-oriented high-power rocket fabrication page
 - `dbf-project.html` — DBF-style aircraft design/build page
 - `nar-level-1-project.html` — NAR Level 1 certification page
+- `css/` — shared stylesheets (`home.css` for the homepage, `project.css` for project pages)
 - `images/` — project images, plots, diagrams, and artifacts
 - `data/` — project data files used for portfolio figures
-- `Who_Kang_Resume.pdf` — resume
+- `Who_Kang_UW_Resume.pdf` — resume
 
 ## Contact
 
